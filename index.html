@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>JCB · RADAM | App &amp; AI Developer · 업무 자동화</title>
+  <meta name="description" content="15년 경력 웹·앱 개발 · AI 업무 자동화 전문가 | 숨고 5.0★ · 세금계산서 가능 · 하만코리아" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JCB · RADAM | App &amp; AI Developer" />
+  <meta property="og:description" content="15년 경력 웹·앱 개발 · 반응형 웹 · 대시보드 · 엑셀/오토캐드/AI 자동화 · 숨고 5.0★" />
+  <meta property="og:image" content="https://jcb-80.github.io/radam-card/og-card.png" />
+  <meta property="og:url" content="https://jcb-80.github.io/radam-card/" />
+  <meta name="theme-color" content="#020617" />
+  <link rel="icon" href="./logo.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: rgba(15, 23, 42, 0.86);
+      --surface-hover: rgba(30, 41, 59, 0.92);
+      --border: rgba(148, 163, 184, 0.2);
+      --border-accent: rgba(96, 165, 250, 0.45);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --blue: #2563EB;
+      --sky: #38BDF8;
+      --blue-soft: #93C5FD;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(59, 130, 246, 0.34) 0%, rgba(29, 78, 216, 0.12) 32%, transparent 60%),
+        radial-gradient(circle at 12% 88%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+        #020617;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 18px 40px;
+      position: relative;
+    }
+    .top-util {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; font-weight: 700; color: #BAE6FD;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 11px; border-radius: 999px;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+    .util-btns { display: flex; gap: 8px; }
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+      font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .icon-btn:hover { border-color: var(--border-accent); background: var(--surface-hover); }
+
+    /* Hero Digital Card */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 37, 84, 0.88) 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+    .hdr { display: flex; align-items: center; gap: 15px; margin-bottom: 14px; }
+    .avatar {
+      width: 66px; height: 66px; border-radius: 18px;
+      border: 2px solid rgba(96, 165, 250, 0.65);
+      object-fit: cover; flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+    }
+    .hdr-t .name { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; color: #FFFFFF; }
+    .hdr-t .role { font-size: 12.5px; color: var(--blue-soft); font-weight: 700; margin-top: 3px; }
+    .hdr-t .badge {
+      display: inline-block; margin-top: 7px;
+      font-size: 11px; font-weight: 800; color: #38BDF8;
+      background: rgba(56, 189, 248, 0.13);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .desc { font-size: 13px; line-height: 1.58; color: #CBD5E1; margin-bottom: 16px; }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .act-btn {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 11px 6px; border-radius: 14px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      font-size: 12.5px; font-weight: 800; color: #FFFFFF;
+      text-decoration: none; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .act-btn.primary {
+      background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+      border: none;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    /* 2x2 Bento Grid */
+    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .tile {
+      display: block; text-decoration: none; text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      cursor: pointer; width: 100%;
+    }
+    .tile:hover { border-color: var(--border-accent); background: var(--surface-hover); transform: translateY(-2px); }
+    .tile .ic { font-size: 22px; margin-bottom: 8px; }
+    .tile .tt { font-size: 14px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+    .tile .ts { font-size: 11.8px; color: var(--muted); line-height: 1.42; }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 6px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      padding: 5px; border-radius: 15px; margin-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1; text-align: center; padding: 9px 0; border-radius: 11px;
+      font-size: 13px; font-weight: 800; color: var(--muted);
+      background: transparent; border: none; cursor: pointer; transition: 0.18s ease;
+    }
+    .tab-btn.active { background: var(--blue); color: #FFFFFF; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45); }
+
+    /* Link Rows */
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .link-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px; padding: 13px 15px; margin-bottom: 9px;
+      text-decoration: none; color: #F1F5F9;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+    }
+    .link-row:hover { border-color: var(--border-accent); background: var(--surface-hover); transform: translateY(-1px); }
+    .lr-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .lr-em { font-size: 18px; flex-shrink: 0; }
+    .lr-txt { min-width: 0; }
+    .lr-title { font-size: 13.8px; font-weight: 700; color: #F8FAFC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lr-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .lr-go { font-size: 12px; font-weight: 700; color: #60A5FA; flex-shrink: 0; }
+
+    .footer {
+      text-align: center; font-size: 11.5px; color: #64748B;
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 390px;
+      background: #0F172A; border: 1px solid var(--border-accent);
+      border-radius: 24px; padding: 22px 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-hdr h3 { font-size: 17px; font-weight: 900; color: #FFFFFF; }
+    .close-btn {
+      background: rgba(148, 163, 184, 0.15); border: none; color: #CBD5E1;
+      width: 30px; height: 30px; border-radius: 999px; font-size: 16px; cursor: pointer;
+    }
+    .svc-item {
+      background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px; padding: 11px 13px; margin-bottom: 8px;
+    }
+    .svc-item b { display: block; font-size: 13px; color: #93C5FD; margin-bottom: 3px; }
+    .svc-item span { font-size: 12px; color: #CBD5E1; line-height: 1.45; }
+    .qr-box { text-align: center; padding: 10px 0; }
+    .qr-box img { width: 210px; height: 210px; border-radius: 16px; background: #FFFFFF; padding: 10px; }
+    .qr-url { margin-top: 12px; font-size: 13px; font-weight: 800; color: #60A5FA; word-break: break-all; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1E40AF; color: #FFFFFF; font-size: 13px; font-weight: 700;
+      padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: 0.25s ease; z-index: 200; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="top-util">
+      <div class="status-pill"><span class="status-dot"></span>평균 15분 내 빠른 응답</div>
+      <div class="util-btns">
+        <button class="icon-btn" id="btnCopy">🔗 링크복사</button>
+        <button class="icon-btn" id="btnQr">QR</button>
+      </div>
+    </div>
+
+    <section class="hero-card">
+      <div class="hdr">
+        <img class="avatar" src="./logo.jpg" alt="JCB · RADAM 로고" />
+        <div class="hdr-t">
+          <div class="name">JCB · RADAM</div>
+          <div class="role">HAMANKOREA · App &amp; AI Developer</div>
+          <div class="badge">15년 경력 · 숨고 5.0★ · 세금계산서 가능</div>
+        </div>
+      </div>
+      <p class="desc">보기 좋은 화면을 넘어 실제 매출과 업무 효율을 만드는 반응형 웹·상세페이지·대시보드·앱·AI 업무 자동화를 직접 설계하고 구현합니다.</p>
+      <div class="actions">
+        <button class="act-btn primary" id="btnVcard">📇 연락처 저장</button>
+        <a class="act-btn" href="https://soomgo.com/profile/users/19486476" target="_blank" rel="noopener">🛠️ 빠른 견적</a>
+        <a class="act-btn" href="mailto:seo4401@onestx.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%EC%9B%B9%C2%B7%EC%95%B1%20%EA%B0%9C%EB%B0%9C%20%EB%B0%8F%20%EC%97%85%EB%AC%B4%20%EC%9E%90%EB%8F%99%ED%99%94%20%EC%83%81%EB%8B%B4">✉️ 메일 문의</a>
+      </div>
+    </section>
+
+    <section class="bento">
+      <a class="tile" href="https://hamankorea.me/" target="_blank" rel="noopener">
+        <div class="ic">🌐</div>
+        <div class="tt">하만코리아</div>
+        <div class="ts">공식 홈페이지 &amp; 포트폴리오</div>
+      </a>
+      <a class="tile" href="https://play.google.com/store/apps/developer?id=RADAM" target="_blank" rel="noopener">
+        <div class="ic">📱</div>
+        <div class="tt">제작 앱 6종</div>
+        <div class="ts">Google Play · 라담아 외</div>
+      </a>
+      <button class="tile" id="btnServices">
+        <div class="ic">⚡</div>
+        <div class="tt">전문 서비스 11종</div>
+        <div class="ts">웹·상세·엑셀·CAD·AI 자동화</div>
+      </button>
+      <a class="tile" href="https://kmong.com/@radam" target="_blank" rel="noopener">
+        <div class="ic">🎨</div>
+        <div class="tt">웹·상세·앱 의뢰</div>
+        <div class="ts">크몽 안전결제 · 맞춤 제작</div>
+      </a>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="biz">비즈니스 (4)</button>
+      <button class="tab-btn" data-tab="yt">유튜브 (6)</button>
+      <button class="tab-btn" data-tab="sns">SNS·블로그 (10)</button>
+    </nav>
+
+    <section class="panel active" id="tab-biz">
+      <a class="link-row" href="https://soomgo.com/profile/users/19486476" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🛠️</span><div class="lr-txt"><div class="lr-title">숨고 프로필 (5.0★ · 15년 경력)</div><div class="lr-sub">반응형 웹 · 대시보드 · 앱 UI · Android/iOS 개발</div></div></div>
+        <span class="lr-go">견적 ›</span>
+      </a>
+      <a class="link-row" href="https://kmong.com/@radam" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">💼</span><div class="lr-txt"><div class="lr-title">크몽 (AI·엑셀·CAD 업무 자동화)</div><div class="lr-sub">kmong.com/@radam</div></div></div>
+        <span class="lr-go">의뢰 ›</span>
+      </a>
+      <a class="link-row" href="https://www.linkedin.com/in/j-cb-a5a30893/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🔗</span><div class="lr-txt"><div class="lr-title">링크드인 (J CB · App &amp; AI Developer)</div><div class="lr-sub">실무 자동화 인사이트 &amp; 커리어</div></div></div>
+        <span class="lr-go">보기 ›</span>
+      </a>
+      <a class="link-row" href="https://play.google.com/store/apps/developer?id=RADAM" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">📱</span><div class="lr-txt"><div class="lr-title">구글 플레이스토어 개발자 페이지</div><div class="lr-sub">라담아 · Code pop · 볼탱이 등 제작 앱 6종</div></div></div>
+        <span class="lr-go">앱 보기 ›</span>
+      </a>
+    </section>
+
+    <section class="panel" id="tab-yt">
+      <a class="link-row" href="https://www.youtube.com/channel/UCdp5unxhDejKeeSb5OP7x2A" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🎬</span><div class="lr-txt"><div class="lr-title">유튜브 한국 라담 (@Ramdamlab)</div><div class="lr-sub">AI · IT · 실무 자동화 · 지식 스토리</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.youtube.com/channel/UC4ifgTSc2STn8BL8_alpUow" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🇯🇵</span><div class="lr-txt"><div class="lr-title">Radam-Note (일본 건축 다큐)</div><div class="lr-sub">3D 건축 구조 &amp; 역사 해설</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.youtube.com/channel/UCUiD75bJjZXb9IYmJIiWZvA" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">⚔️</span><div class="lr-txt"><div class="lr-title">Radam Weapon</div><div class="lr-sub">밀리터리·무기 메커니즘 3D 해설</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.youtube.com/channel/UCjZp3DWW4s6A03GYOYRs5Pw" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">😂</span><div class="lr-txt"><div class="lr-title">Radam Giggles</div><div class="lr-sub">글로벌 웃긴 숏츠 · 유머 클립</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.youtube.com/channel/UC6YYwtbCINOChTO3yh9nN4g" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🌙</span><div class="lr-txt"><div class="lr-title">Goodnight Lab</div><div class="lr-sub">수면공학 설계 · 델타파 수면 사운드</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.youtube.com/channel/UCMXRH51kGuzNmSFdSaIL7HA" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🧸</span><div class="lr-txt"><div class="lr-title">볼리 키즈</div><div class="lr-sub">유아 율동 동요 &amp; 아기 수면 동화</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+    </section>
+
+    <section class="panel" id="tab-sns">
+      <a class="link-row" href="https://www.instagram.com/radam.ai/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">⚡</span><div class="lr-txt"><div class="lr-title">인스타그램 @radam.ai</div><div class="lr-sub">엑셀·오토캐드·무료 AI 실무 치트키</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.instagram.com/radam.giggles/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">😂</span><div class="lr-txt"><div class="lr-title">인스타그램 @radam.giggles</div><div class="lr-sub">해짜·글로벌 1분 유머 릴스</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.threads.com/@radam.news" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🧵</span><div class="lr-txt"><div class="lr-title">스레드 (@radam.news)</div><div class="lr-sub">실시간 IT·AI 속보 &amp; 인사이트</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.tiktok.com/@rokaran2" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🎵</span><div class="lr-txt"><div class="lr-title">틱톡 라담노트 (@rokaran2)</div><div class="lr-sub">숏폼 클립 모음</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://blog.naver.com/seo4401" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">📝</span><div class="lr-txt"><div class="lr-title">네이버 라담 블로그</div><div class="lr-sub">프롬프트 · 실무 자동화 정리본</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://seo4401.tistory.com/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">💻</span><div class="lr-txt"><div class="lr-title">티스토리 (IT·테크 심층 분석)</div><div class="lr-sub">seo4401.tistory.com</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://cafe.naver.com/radamnote" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">☕</span><div class="lr-txt"><div class="lr-title">네이버 라담노트 카페</div><div class="lr-sub">자료 공유 커뮤니티</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://radam-note.hatenablog.com/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">🇯🇵</span><div class="lr-txt"><div class="lr-title">하테나 블로그 (Radam Note JP)</div><div class="lr-sub">radam-note.hatenablog.com</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://seo4401.blogspot.com/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">📰</span><div class="lr-txt"><div class="lr-title">Blogger (라담 노트)</div><div class="lr-sub">seo4401.blogspot.com</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+      <a class="link-row" href="https://www.reddit.com/r/RadamNote/" target="_blank" rel="noopener">
+        <div class="lr-left"><span class="lr-em">👽</span><div class="lr-txt"><div class="lr-title">Reddit 라담노트 (r/RadamNote)</div><div class="lr-sub">글로벌 커뮤니티</div></div></div>
+        <span class="lr-go">이동 ›</span>
+      </a>
+    </section>
+
+    <footer class="footer">© JCB · RADAM · HamanKorea</footer>
+  </main>
+
+  <!-- Services Modal -->
+  <div class="modal-bg" id="modalServices">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h3>💼 주요 전문 서비스 (15년 경력)</h3>
+        <button class="close-btn" data-close="modalServices">✕</button>
+      </div>
+      <div class="svc-item"><b>01. 반응형 웹사이트 · 랜딩 · 상세페이지</b><span>웹 개발 · 퍼블리싱 · 웹 디자인 · PC/모바일 반응형 리뉴얼</span></div>
+      <div class="svc-item"><b>02. 웹 업무도구 · 관리자 대시보드</b><span>사내 데이터 관리 · 소프트웨어 개발 · 리포트 자동화</span></div>
+      <div class="svc-item"><b>03. 엑셀 · 구글시트 · 오토캐드 · AI 자동화</b><span>AI 업무 자동화 구축 · AutoLISP · AI 이미지 제작 · AI 활용 레슨</span></div>
+      <div class="svc-item"><b>04. 모바일 앱 UI/UX · Android / iOS</b><span>앱 디자인 · 안드로이드/iOS 개발 · SDK 상향 및 웹/앱 유지보수</span></div>
+      <a class="act-btn primary" style="margin-top:12px;" href="https://soomgo.com/profile/users/19486476" target="_blank" rel="noopener">🛠️ 숨고에서 15분 내 빠른 견적 받기</a>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-bg" id="modalQr">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h3>📱 JCB · RADAM 디지털 명함 QR</h3>
+        <button class="close-btn" data-close="modalQr">✕</button>
+      </div>
+      <div class="qr-box">
+        <img id="qrImg" alt="JCB · RADAM QR" />
+        <div class="qr-url" id="qrUrlText"></div>
+      </div>
+      <button class="act-btn primary" style="width:100%;margin-top:10px;" id="btnCopy2">🔗 명함 주소 복사하기</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    };
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Modals
+    document.getElementById('btnServices').addEventListener('click', () => {
+      document.getElementById('modalServices').classList.add('open');
+    });
+    document.getElementById('btnQr').addEventListener('click', () => {
+      const curUrl = window.location.href.split('#')[0];
+      document.getElementById('qrUrlText').textContent = curUrl;
+      document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&color=0F172A&data=' + encodeURIComponent(curUrl);
+      document.getElementById('modalQr').classList.add('open');
+    });
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open'));
+    });
+    document.querySelectorAll('.modal-bg').forEach(bg => {
+      bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
+    });
+
+    // Copy Link
+    const copyLink = async () => {
+      const url = window.location.href.split('#')[0];
+      try { await navigator.clipboard.writeText(url); toast('명함 링크가 복사되었습니다!'); }
+      catch { toast(url); }
+    };
+    document.getElementById('btnCopy').addEventListener('click', copyLink);
+    document.getElementById('btnCopy2').addEventListener('click', copyLink);
+
+    // vCard 3.0 download
+    document.getElementById('btnVcard').addEventListener('click', () => {
+      const curUrl = window.location.href.split('#')[0];
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:JCB · RADAM (라담)',
+        'N:RADAM;JCB;;;',
+        'ORG:하만코리아 (HamanKorea)',
+        'TITLE:App & AI Developer / 업무 자동화 전문가',
+        'EMAIL;TYPE=INTERNET:seo4401@onestx.com',
+        'URL:' + curUrl,
+        'URL:https://hamankorea.me/',
+        'NOTE:15년 경력 웹·앱 개발 · AI/엑셀/오토캐드 업무 자동화 (숨고 5.0★)',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'JCB_RADAM.vcf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('JCB · RADAM 연락처(.vcf)가 저장되었습니다!');
+    });
+  </script>
+</body>
+</html>
